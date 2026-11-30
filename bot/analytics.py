@@ -3,7 +3,7 @@ import re
 from config import CSV_FILE, LOG_FILE
 
 def get_top(limit=5):
-    """Читает CSV (Имя; Очки; Дата) и возвращает топ-5."""
+    # Читает CSV (Имя; Очки; Дата) и возвращает топ-5.
     if not CSV_FILE.exists(): return []
     records = []
     with open(CSV_FILE, "r", encoding="utf-8") as f:
@@ -16,7 +16,7 @@ def get_top(limit=5):
     return records[:limit]
 
 def get_stats(player_name: str):
-    """Ищет лучший результат игрока."""
+    # Ищет лучший результат игрока.
     if not CSV_FILE.exists(): return None
     best_score = 0
     with open(CSV_FILE, "r", encoding="utf-8") as f:

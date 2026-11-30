@@ -1,6 +1,6 @@
 ﻿// Импорт ядра из папки ЛР4 (js_game)
-import { Game } from '../../js_game/js/Game.js';
-import { CONSTANTS } from '../../js_game/js/constants.js';
+import { Game } from '../../js_game/js/Game.js';                        //cd ..
+import { CONSTANTS } from '../../js_game/js/constants.js';              //py -m http.server 8000
 import { SNAKE_STATE } from '../../js_game/js/Snake.js';
 import { createScenarios } from './scenarios.js';
 
@@ -129,7 +129,7 @@ class SnakeWidget {
         this.drawSnake(this.game.snake);
         this.drawMagneticAura(this.game.snake);
 
-        // 2. РЕАЛИЗАЦИЯ ТУМАНА ВОЙНЫ (Маска)
+        // 2. РЕАЛИЗАЦИЯ ТУМАНА (Маска)
         if (this.fogEnabled) {
             const snake = this.game.snake;
             // Создаем радиальный градиент от змейки

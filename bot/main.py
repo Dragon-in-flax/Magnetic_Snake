@@ -1,15 +1,15 @@
-﻿import asyncio
-import io
+﻿import asyncio                          #cd bot
+import io                               #py main.py
 import csv
 import logging
-from aiogram import Bot, Dispatcher, F
-from aiogram.filters import Command
-from aiogram.types import Message, CallbackQuery
-from aiogram.fsm.context import FSMContext
-from aiogram.fsm.state import State, StatesGroup
-from aiogram.fsm.storage.memory import MemoryStorage
-from aiogram.exceptions import TelegramBadRequest
-from aiogram.client.default import DefaultBotProperties
+from aiogram import Bot, Dispatcher, F # Передает токен боту, принимает входящие сообщения. F для кнопки пользователя
+from aiogram.filters import Command # Бот реагирует на команды /
+from aiogram.types import Message, CallbackQuery # типы данных, событие нажатия
+from aiogram.fsm.context import FSMContext # память конкретного пользователя
+from aiogram.fsm.state import State, StatesGroup # состояния 
+from aiogram.fsm.storage.memory import MemoryStorage # Хранилице для состояний FSM
+from aiogram.exceptions import TelegramBadRequest # обработка ошибок ТГ
+from aiogram.client.default import DefaultBotProperties # настройки форматирования текста
 from aiogram.enums import ParseMode
 
 import config
@@ -59,7 +59,7 @@ async def show_screen(chat_id: int, user_id: int, text: str, kb=None):
 # --- ОБРАБОТЧИКИ КОМАНД И КНОПОК ---
 
 # Обработка команды /start
-@dp.message(Command("start"))
+@dp.message(Command("start")) # @ декоратор
 async def cmd_start(message: Message, state: FSMContext):
     await state.clear() # Сбрасывает все ожидания (FSM)
     user_id = message.from_user.id

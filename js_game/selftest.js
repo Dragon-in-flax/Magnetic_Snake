@@ -1,5 +1,5 @@
-﻿import { distance, magnetForce } from './js/math_utils.js';
-import { CONSTANTS } from './js/constants.js';
+﻿import { distance, magnetForce } from './js/math_utils.js';             //cd js_game
+import { CONSTANTS } from './js/constants.js';                          //node selftest.js
 import { Game } from './js/Game.js';
 import { Snake, SNAKE_STATE } from './js/Snake.js';
 

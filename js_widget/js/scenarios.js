@@ -5,7 +5,7 @@
             widget.game.snake.speed *= 2;
             console.log("Сценарий: Змейка ускорена!");
         },
-        // Включает/выключает туман войны (ограниченную видимость)
+        // Включает/выключает туман (ограниченную видимость)
         toggleFog() {
             widget.fogEnabled = !widget.fogEnabled;
             console.log(`Туман войны: ${widget.fogEnabled ? 'ВКЛ' : 'ВЫКЛ'}`);
