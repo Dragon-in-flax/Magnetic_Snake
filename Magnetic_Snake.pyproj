@@ -46,11 +46,17 @@
     <Content Include="js_game\selftest.js" />
     <Content Include="js_widget\admin.html" />
     <Content Include="js_widget\css\admin.css" />
+    <Content Include="js_widget\css\shop.css" />
     <Content Include="js_widget\css\style.css" />
     <Content Include="js_widget\index.html" />
+    <Content Include="js_widget\js\economy.js" />
+    <Content Include="js_widget\js\hotbar.js" />
     <Content Include="js_widget\js\modifier-admin.js" />
+    <Content Include="js_widget\js\navigation.js" />
     <Content Include="js_widget\js\scenarios.js" />
+    <Content Include="js_widget\js\shop.js" />
     <Content Include="js_widget\js\widget.js" />
+    <Content Include="js_widget\shop.html" />
     <Content Include="snake_settings.json" />
   </ItemGroup>
   <ItemGroup>

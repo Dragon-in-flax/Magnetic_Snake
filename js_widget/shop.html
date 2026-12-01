@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Magnetic Snake – Магазин</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/shop.css">
+</head>
+
+<body>
+
+    <div class="site-shell">
+
+        <!-- Шапка сайта -->
+        <header class="site-header">
+
+            <div class="logo">
+                🧲 MAGNETIC SNAKE
+            </div>
+
+            <nav class="top-nav">
+                <a href="index.html">Игра</a>
+                <a href="shop.html">Магазин</a>
+                <a href="admin.html">Управление</a>
+            </nav>
+
+            <button class="burger" id="burger"
+                    aria-label="Открыть меню">
+                ☰
+            </button>
+
+        </header>
+
+
+        <!-- Мобильное меню -->
+        <nav class="mobile-menu" id="mobile-menu">
+            <a href="index.html" class="mobile-link">Игра</a>
+            <a href="shop.html" class="mobile-link">Магазин</a>
+            <a href="admin.html" class="mobile-link">Управление</a>
+        </nav>
+
+
+        <!-- Основная часть -->
+        <main class="shop-main">
+
+            <section class="shop-heading">
+
+                <div>
+                    <h1>Магазин модификаторов</h1>
+                    <p>
+                        Улучшай свои магнитные способности!
+                    </p>
+                </div>
+
+                <div class="balance-panel">
+                    <span>Твой баланс</span>
+                    <strong>
+                        <span id="shopBalance">0</span> очков
+                    </strong>
+                </div>
+
+            </section>
+
+
+            <!-- Каталог модификаторов -->
+            <section class="shop-catalog">
+
+                <h2>Доступные модификаторы</h2>
+
+                <div class="shop-cards" id="shopCards">
+
+                    <p class="empty-shop">
+                        Загружаем каталог...
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Сообщения о покупке -->
+            <div class="shop-message"
+                 id="shopMessage"
+                 aria-live="polite">
+            </div>
+
+        </main>
+
+
+        <footer class="site-footer">
+            MAGNETIC SNAKE © 2026
+        </footer>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script type="module" src="js/navigation.js"></script>
+    <script type="module" src="js/shop.js"></script>
+
+</body>
+</html>

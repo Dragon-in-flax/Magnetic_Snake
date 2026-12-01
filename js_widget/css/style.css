@@ -226,6 +226,55 @@ button {
     font-size: 12px;
 }
 
+/*Карточки*/
+.modifier-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 200px;
+    min-height: 150px;
+    padding: 14px;
+    text-align: left;
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+    .modifier-card:hover {
+        color: var(--text);
+        background: var(--panel-light);
+        border-color: var(--neon-green);
+    }
+
+    .modifier-card.selected {
+        border: 2px solid var(--neon-green);
+        box-shadow: 0 0 10px rgba(80, 220, 120, 0.25);
+    }
+
+.modifier-icon {
+    font-size: 28px;
+}
+
+.modifier-name {
+    font-weight: bold;
+    color: var(--neon-green);
+}
+
+.modifier-description,
+.modifier-stats {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.modifier-price {
+    margin-top: auto;
+    font-weight: bold;
+    color: var(--neon-yellow);
+}
+
+
 /*Мобильная раскладка*/
 @media (max-width: 768px) {
 
@@ -234,6 +283,7 @@ button {
         grid-template-rows: auto auto auto auto;
         grid-template-areas:
             "header"
+            "mobile-menu"
             "main"
             "inventory"
             "footer";
@@ -253,6 +303,7 @@ button {
     }
 
     .mobile-menu {
+        grid-area: mobile-menu;
         display: none;
         flex-direction: column;
         gap: 12px;

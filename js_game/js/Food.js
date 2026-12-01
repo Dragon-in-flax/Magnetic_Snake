@@ -11,36 +11,56 @@ export class Food {
         this.vy = Math.sin(a) * CONSTANTS.FOOD_DRIFT_SPEED;
     }
 
-    update(snake) {
-        // 1. Дрейф (свободное движение)
+
+    update(snake, magnetSettings = {}) {
+        // Используем настройки модификатора или стандартные значения
+        const magnetRadius =
+            magnetSettings.radius ?? CONSTANTS.MAGNET_RADIUS;
+
+        const magnetAccel =
+            magnetSettings.accel ?? CONSTANTS.MAGNET_ACCEL;
+
+        // 1. Дрейф еды
         this.x += this.vx;
         this.y += this.vy;
 
         // Отскок от стен
-        if (this.x < CONSTANTS.FOOD_RADIUS || this.x > CONSTANTS.WINDOW_WIDTH - CONSTANTS.FOOD_RADIUS) {
+        if (
+            this.x < CONSTANTS.FOOD_RADIUS ||
+            this.x > CONSTANTS.WINDOW_WIDTH - CONSTANTS.FOOD_RADIUS
+        ) {
             this.vx = -this.vx;
         }
-        if (this.y < CONSTANTS.FOOD_RADIUS || this.y > CONSTANTS.WINDOW_HEIGHT - CONSTANTS.FOOD_RADIUS) {
+
+        if (
+            this.y < CONSTANTS.FOOD_RADIUS ||
+            this.y > CONSTANTS.WINDOW_HEIGHT - CONSTANTS.FOOD_RADIUS
+        ) {
             this.vy = -this.vy;
         }
 
-        // 2. Магнетизм (из ЛР2)
+        // 2. Магнетизм
         const dist = distance(this.x, this.y, snake.x, snake.y);
-        const force = magnetForce(dist, CONSTANTS.MAGNET_RADIUS, CONSTANTS.MAGNET_ACCEL);
 
-        if (force > 0) {
-            // Направление от еды к змейке
+        const force = magnetForce(
+            dist,
+            magnetRadius,
+            magnetAccel
+        );
+
+        if (force > 0 && dist > 0) {
             const dx = snake.x - this.x;
             const dy = snake.y - this.y;
+
             const nx = dx / dist;
             const ny = dy / dist;
 
-            // Ускорение еды в сторону змейки
             this.vx += nx * force;
             this.vy += ny * force;
 
-            // Ограничеине максимальной скорости
+            // Ограничение максимальной скорости еды
             const speed = Math.hypot(this.vx, this.vy);
+
             if (speed > CONSTANTS.MAGNET_MAX_SPEED) {
                 this.vx = (this.vx / speed) * CONSTANTS.MAGNET_MAX_SPEED;
                 this.vy = (this.vy / speed) * CONSTANTS.MAGNET_MAX_SPEED;

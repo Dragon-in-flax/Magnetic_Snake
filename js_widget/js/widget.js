@@ -3,6 +3,7 @@ import { Game } from '../../js_game/js/Game.js';                        //cd ..
 import { CONSTANTS } from '../../js_game/js/constants.js';              //py -m http.server 8000
 import { SNAKE_STATE } from '../../js_game/js/Snake.js';
 import { createScenarios } from './scenarios.js';
+import { addPoints } from './economy.js';
 
 class SnakeWidget {
     constructor() {
@@ -36,23 +37,61 @@ class SnakeWidget {
         this.updateHUD();
     }
 
+
+    getMagnetSettings() {
+        const modifier = this.selectedModifier;
+
+        // Если модификатор не выбран, используем базовые характеристики
+        const settings = {
+            radius: CONSTANTS.MAGNET_RADIUS,
+            accel: CONSTANTS.MAGNET_ACCEL
+        };
+
+        if (!modifier) {
+            return settings;
+        }
+
+        // Применяем выбранный эффект
+        if (modifier.effect === 'magnetRadius') {
+            settings.radius = Number(modifier.value);
+        }
+
+        if (modifier.effect === 'magnetAccel') {
+            settings.accel = Number(modifier.value);
+        }
+
+        return settings;
+    }
+
+
     setupInput() {
-        // Оставляет клавиши на всякий случай, но основное - мышь
+        // Обработка клавиатуры
         window.addEventListener('keydown', (e) => {
             this.keys[e.key.toLowerCase()] = true;
         });
+
         window.addEventListener('keyup', (e) => {
             this.keys[e.key.toLowerCase()] = false;
         });
 
-        // Отслеживаем мышку на холсте
-        this.canvas.addEventListener('mousemove', (e) => {
+        // Универсальное управление: мышь, касание, стилус
+        this.canvas.addEventListener('pointermove', (e) => {
             const rect = this.canvas.getBoundingClientRect();
-            this.mouse.x = e.clientX - rect.left;
-            this.mouse.y = e.clientY - rect.top;
+
+            // Учитываем масштабирование Canvas через CSS
+            const scaleX = this.canvas.width / rect.width;
+            const scaleY = this.canvas.height / rect.height;
+
+            this.mouse.x = (e.clientX - rect.left) * scaleX;
+            this.mouse.y = (e.clientY - rect.top) * scaleY;
+
             this.mouse.active = true;
         });
+
+        // Отключаем стандартные жесты браузера на игровом поле
+        this.canvas.style.touchAction = 'none';
     }
+
 
     setupButtons() {
         // Привязываем кнопки из HTML к сценариям
@@ -114,8 +153,38 @@ class SnakeWidget {
             }
         }
 
-        // Обновляем логику ядра
-        this.game.update();
+        // Запоминаем очки до обновления игры
+        const previousScore = this.game.score;
+
+        // Обновляет логику игрового ядра
+        const magnetSettings = this.getMagnetSettings();
+
+        this.game.update(magnetSettings);
+
+
+        const earnedPoints = this.game.score - previousScore;
+
+        if (earnedPoints > 0) {
+            console.log('Еда съедена!');
+            console.log('Получено очков:', earnedPoints);
+
+            addPoints(earnedPoints);
+
+            console.log(
+                'Баланс после начисления:',
+                localStorage.getItem('magneticSnakeBalance')
+            );
+        }
+
+        // Проверяет, изменился ли счёт
+        /*const earnedPoints = this.game.score - previousScore;
+
+        // Начисляет заработанные очки в общий баланс
+        if (earnedPoints > 0) {
+            addPoints(earnedPoints);
+        }*/
+
+        // Обновляет показатели на странице
         this.updateHUD();
     }
 

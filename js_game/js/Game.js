@@ -15,17 +15,18 @@ export class Game {
         return new Food(x, y);
     }
 
-    update() {
+    update(magnetSettings = {}) {
         if (this.snake.state === SNAKE_STATE.DEAD) return;
 
         this.snake.update();
-        this.food.update(this.snake);
+        this.food.update(this.snake, magnetSettings);
 
         if (this.food.isEaten(this.snake)) {
             this.score += CONSTANTS.SCORE_PER_FOOD;
             this.snake.grow();
             this.food = this.spawnFood();
         }
+
         this.snake.checkSelfCollision();
     }
 
