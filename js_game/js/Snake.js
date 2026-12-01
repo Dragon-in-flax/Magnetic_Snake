@@ -68,7 +68,7 @@ export class Snake {
     checkSelfCollision() {
         const segments = this.getSegments();
         for (const [sx, sy] of segments) {
-            if (distance(this.x, this.y, sx, sy) < CONSTANTS.SNAKE_SPEED * 0.8) {
+            if (distance(this.x, this.y, sx, sy) < this.speed * 0.8) {
                 this.state = SNAKE_STATE.DEAD;
                 return;
             }

@@ -44,7 +44,8 @@ class SnakeWidget {
         // Если модификатор не выбран, используем базовые характеристики
         const settings = {
             radius: CONSTANTS.MAGNET_RADIUS,
-            accel: CONSTANTS.MAGNET_ACCEL
+            accel: CONSTANTS.MAGNET_ACCEL,
+            snakeSpeed: CONSTANTS.SNAKE_SPEED
         };
 
         if (!modifier) {
@@ -58,6 +59,10 @@ class SnakeWidget {
 
         if (modifier.effect === 'magnetAccel') {
             settings.accel = Number(modifier.value);
+        }
+
+        if (modifier.effect === 'snakeSpeed') {
+            settings.snakeSpeed = Number(modifier.value);
         }
 
         return settings;

@@ -18,6 +18,9 @@ export class Game {
     update(magnetSettings = {}) {
         if (this.snake.state === SNAKE_STATE.DEAD) return;
 
+        this.snake.speed =
+            magnetSettings.snakeSpeed ?? CONSTANTS.SNAKE_SPEED;
+
         this.snake.update();
         this.food.update(this.snake, magnetSettings);
 
