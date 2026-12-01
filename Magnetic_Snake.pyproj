@@ -44,8 +44,11 @@
     <Content Include="js_game\js\Snake.js" />
     <Content Include="js_game\package.json" />
     <Content Include="js_game\selftest.js" />
+    <Content Include="js_widget\admin.html" />
+    <Content Include="js_widget\css\admin.css" />
     <Content Include="js_widget\css\style.css" />
     <Content Include="js_widget\index.html" />
+    <Content Include="js_widget\js\modifier-admin.js" />
     <Content Include="js_widget\js\scenarios.js" />
     <Content Include="js_widget\js\widget.js" />
     <Content Include="snake_settings.json" />
