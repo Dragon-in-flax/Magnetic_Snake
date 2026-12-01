@@ -1,30 +1,156 @@
+
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
-    <title>Magnetic Snake - Web Widget</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Magnetic Snake</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-    <div class="container">
-        <div class="game-area">
-            <canvas id="gameCanvas" width="800" height="600"></canvas>
-        </div>
-        <div class="hud">
-            <h2>Magnetic Snake</h2>
-            <p>Очки: <span id="score">0</span></p>
-            <p>Длина: <span id="length">5</span></p>
 
-            <h3>Сценарии (Кнопки):</h3>
-            <button data-scenario="speedUp">Ускорить змейку</button>
-            <button data-scenario="toggleFog">Вкл/Выкл Туман</button>
-            <button data-scenario="addFood">Добавить еду</button>
-            <button data-scenario="reset">Сбросить игру</button>
+    <div class="site-shell">
 
-            <p class="hint">Управление: <b>Двигайте мышкой по полю</b></p>
-            <p class="hint">Консоль: <code>SnakeWidget.scenarios.speedUp()</code></p>
-        </div>
+        <!-- Шапка сайта -->
+        <header class="site-header">
+
+            <div class="logo">
+                🧲 MAGNETIC SNAKE
+            </div>
+
+            <!-- Навигация для компьютера -->
+            <nav class="top-nav">
+                <a href="index.html">Игра</a>
+                <a href="shop.html">Магазин</a>
+                <a href="admin.html">Управление</a>
+            </nav>
+
+            <!-- Кнопка мобильного меню -->
+            <button class="burger" id="burger"
+                    aria-label="Открыть меню">
+                ☰
+            </button>
+
+        </header>
+
+
+        <!-- Мобильная навигация -->
+        <nav class="mobile-menu" id="mobile-menu">
+            <a href="index.html" class="mobile-link">Игра</a>
+            <a href="shop.html" class="mobile-link">Магазин</a>
+            <a href="admin.html" class="mobile-link">Управление</a>
+        </nav>
+
+
+        <!-- Основная часть сайта -->
+        <main class="main-content">
+
+            <!-- Игровое поле -->
+            <section class="game-panel">
+
+                <div class="section-heading">
+                    <h1>Игровая зона</h1>
+                    <span class="status-indicator">
+                        ONLINE
+                    </span>
+                </div>
+
+                <div class="game-area">
+                    <canvas id="gameCanvas"
+                            width="800"
+                            height="600">
+                    </canvas>
+                </div>
+
+            </section>
+
+
+            <!-- Боковая панель -->
+            <aside class="sidebar">
+
+                <section class="hud">
+
+                    <h2>Показатели</h2>
+
+                    <p>
+                        Очки:
+                        <span id="score">0</span>
+                    </p>
+
+                    <p>
+                        Длина змейки:
+                        <span id="length">5</span>
+                    </p>
+
+                    <p>
+                        Скорость:
+                        <span id="speed">4</span>
+                    </p>
+
+                </section>
+
+
+                <section class="controls">
+
+                    <h2>Управление</h2>
+
+                    <button data-scenario="speedUp">
+                        Ускорить змейку
+                    </button>
+
+                    <button data-scenario="toggleFog">
+                        Вкл/Выкл туман
+                    </button>
+
+                    <button data-scenario="addFood">
+                        Добавить еду
+                    </button>
+
+                    <button data-scenario="reset">
+                        Сбросить игру
+                    </button>
+
+                    <p class="hint">
+                        Направление движения задаётся мышью.
+                    </p>
+
+                </section>
+
+            </aside>
+
+        </main>
+
+
+        <!-- Панель инвентаря -->
+        <section class="inventory-panel">
+
+            <h2>Модификаторы</h2>
+
+            <div class="inventory-cards" id="inventoryCards">
+
+                <p class="empty-inventory">
+                    Инвентарь пока пуст.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Подвал -->
+        <footer class="site-footer">
+            MAGNETIC SNAKE © 2026
+        </footer>
+
     </div>
+
+
+    <!-- Подключение игрового виджета -->
     <script type="module" src="js/widget.js"></script>
+
 </body>
 </html>
